@@ -4,7 +4,7 @@ What changes when an agent follows [`CLAUDE.md`](CLAUDE.md). Each case shows the
 
 ---
 
-## Model routing (§8)
+## Model routing (`model-routing` skill)
 
 ### 1. Decompose before you delegate
 
@@ -26,7 +26,7 @@ The search is the cheapest part of the job, so it goes to the cheapest model. Pl
 
 **Without:** "it's security, use the biggest model for everything."
 
-**With:** split it. Reading the current middleware setup is T1. Writing the limiter with tests is T2. But the subtask touches security and auth, so rule 3 in §8.2 moves *that* subtask up one tier (T3 for the auth-facing logic, or T2 plus a separate T3 review). The tier follows the subtask, not the whole request.
+**With:** split it. Reading the current middleware setup is T1. Writing the limiter with tests is T2. But the subtask touches security and auth, so the skill's second question (what a missed mistake costs) moves *that* subtask up one tier (T3 for the auth-facing logic, or T2 plus a separate T3 review). The tier follows the subtask, not the whole request.
 
 ### 3. Escalate after two failures, never a third try
 
@@ -104,7 +104,7 @@ The subagent has no context from your conversation. Everything it needs has to b
 
 ---
 
-## When nobody is watching (§3.1)
+## When nobody is watching (§3, autonomous mode)
 
 > **Request (left running overnight):** "Clean up the old feature flags."
 

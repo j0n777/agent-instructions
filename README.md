@@ -1,6 +1,6 @@
 # agent-instructions
 
-A standing instruction file for AI coding agents (Claude Code, ChatGPT/Codex and others): how to answer, how to source facts, how to change code, what never to do without asking, and **how to route subagent work to the cheapest model that does it well**.
+A standing instruction file for AI coding agents (Claude Code, Hermes Agent, ChatGPT/Codex and others): how to answer, how to source facts, how to change code and what never to do without asking. A separate skill covers **when to delegate and which model each subtask gets**, so it only loads when the agent delegates.
 
 ## Install
 
@@ -18,6 +18,15 @@ Windows PowerShell:
 
 Both **append**, so an existing `CLAUDE.md` keeps its content; review the result and remove anything that conflicts. For all projects, run it inside `~/.claude/` instead. For Codex, swap `CLAUDE.md` for `AGENTS.md` in both places.
 
+Then install the routing skill, which `CLAUDE.md` §8 points to:
+
+```bash
+mkdir -p ~/.claude/skills/model-routing
+curl -fsSL https://raw.githubusercontent.com/j0n777/agent-instructions/main/skills/model-routing/SKILL.md -o ~/.claude/skills/model-routing/SKILL.md
+```
+
+Use `.claude/skills/model-routing/` instead for one project only.
+
 See [`EXAMPLES.md`](EXAMPLES.md) for before/after cases.
 
 ## Files
@@ -25,26 +34,32 @@ See [`EXAMPLES.md`](EXAMPLES.md) for before/after cases.
 | File | For |
 |---|---|
 | [`CLAUDE.md`](CLAUDE.md) | Claude Code. Put it in your project root or in `~/.claude/CLAUDE.md` for all projects. |
-| [`AGENTS.md`](AGENTS.md) | Codex and other agents that read `AGENTS.md`. Same content as `CLAUDE.md`. |
+| [`AGENTS.md`](AGENTS.md) | Codex, Hermes Agent and other agents that read `AGENTS.md`. Same content as `CLAUDE.md`. |
+| [`skills/model-routing/`](skills/model-routing/SKILL.md) | Skill: delegate or not, tier and effort per subtask, brief, review, escalation, cost traps. |
+| [`claude-code/settings.json`](claude-code/settings.json) | Claude Code permission rules that block force-push and `.env` reads and ask before destructive git/rm commands. |
 | [`EXAMPLES.md`](EXAMPLES.md) | Before/after cases: routing, escalation, briefs, sources, surgical changes, irreversible actions. |
 | [`claude-code/agents/`](claude-code/agents/) | Claude Code subagents pinned to Haiku: `explore.md` and `log-reader.md`. |
 | [`chatgpt/custom-instructions.md`](chatgpt/custom-instructions.md) | ChatGPT: full text for Projects/GPTs, condensed text for Custom Instructions. |
 
-Lines marked `[ADAPT]` are personal preferences: language, deploy platform, model names. Change them; the rest is meant to work as is.
+Personal preferences to change: the reply language (§1), the GitHub/Lovable/Vercel/Hostinger setup (§5, §6) and the model names in the skill's tier table. The rest is meant to work as is.
 
 ## What's in it
 
 - **§0 Priorities**: an explicit order for when rules conflict (safety first, cost last).
 - **§2 Facts and sources**: no claim without a source checked in the session; say "not confirmed" instead of guessing.
-- **§3–4 Think before acting / writing code**: adapted from Andrej Karpathy's observations on LLM coding pitfalls (see Credits).
-- **§5 Git**: PR discipline and pacing to stay clear of GitHub's secondary rate limits.
-- **§7 Irreversible actions**: migrations, deletions, DNS, env vars and payments wait for an explicit OK.
-- **§8 Model routing**: four tiers (Haiku → Sonnet → Opus → Fable), rules for when to move up a tier, a mandatory brief template for subagents, and a review loop with escalation.
+- **§3–4 Think before acting / writing code**: adapted from Andrej Karpathy's observations on LLM coding pitfalls (see Credits), plus: report pre-existing test failures instead of fixing them on the side.
+- **§5–6 Git and deploy**: PR discipline and pacing to stay clear of GitHub's secondary rate limits.
+- **§7 Irreversible actions**: migrations, deletions, DNS, env vars, payments, bulk file deletion and overwriting uncommitted changes wait for an explicit OK.
+- **§8 Subagents**: one line that points to the `model-routing` skill.
+
+The file is kept short on purpose: it loads in every session, and Anthropic's guidance is that [longer files consume more context and reduce adherence](https://code.claude.com/docs/en/memory). Procedures that only matter some of the time live in skills, whose body loads only when used.
 
 ## Model routing notes
 
-- The tier names are Claude models. On another provider, map each tier to an equivalent model of similar cost and capability.
-- If you cap subagents at a lower tier (for cost), delete the tiers you don't allow and let the main thread handle that work.
+- The skill decides in this order: delegate at all (context isolation, parallelism or independent review, otherwise work directly) → tier per subtask (how cheaply a mistake is caught × what it costs if missed) → escalation (add a check → raise effort → move up a tier).
+- The tier table names Claude models and a provider-neutral class for each tier, so it also works with multi-provider agents such as Hermes Agent.
+- If you cap subagents at a lower tier (for cost), the main thread handles the work above the cap.
+- Plain ChatGPT chat doesn't spawn subagents, so the condensed ChatGPT version leaves the routing out.
 - The tier uses and the escalation order (verify → raise effort → move up a model) follow Anthropic's guide [Which Claude model should you build with?](https://claude.dev/blog/which-claude-model-should-you-build-with/) (Nov 9, 2026). Model names and prices change; check that post and the [model docs](https://platform.claude.com/docs/en/models/overview) before relying on them.
 
 ### Claude Code subagents
@@ -54,8 +69,15 @@ Lines marked `[ADAPT]` are personal preferences: language, deploy platform, mode
 - `explore.md`: overrides the built-in Explore subagent, which (per the guide above) runs on your session's model, not on Haiku.
 - `log-reader.md`: reads test output and logs and reports each failure.
 
-Copy them to `.claude/agents/` (one project) or `~/.claude/agents/` (all projects). `CLAUDE_CODE_SUBAGENT_MODEL` sets the default model for subagents that don't name one.
-- Plain ChatGPT chat doesn't spawn subagents, so the condensed ChatGPT version leaves §8 out.
+Copy them to `.claude/agents/` (one project) or `~/.claude/agents/` (all projects). `CLAUDE_CODE_SUBAGENT_MODEL` sets a default for subagents that don't name a model, but [on its own it doesn't change the built-in Explore and Plan subagents](https://code.claude.com/docs/en/sub-agents); add `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1` to apply it to every subagent.
+
+### Hard limits in settings
+
+Instruction files are context, not enforcement. [`claude-code/settings.json`](claude-code/settings.json) turns the most dangerous rules into [permission rules](https://code.claude.com/docs/en/permissions) that Claude Code enforces whatever the model decides: it blocks force-pushes and reads of `.env` files (except `.env.example`) and asks before `git reset --hard`, `git clean`, `git checkout --` and `rm -rf`. Merge it into `~/.claude/settings.json` or `.claude/settings.json`. Bash rules match the command as written, so a push written another way (`git -C . push --force`) isn't caught; use a PreToolUse hook or the sandbox where the limit must hold.
+
+### Hermes Agent
+
+Hermes loads the first of [`.hermes.md`, `AGENTS.md`, `CLAUDE.md`, `.cursorrules`](https://hermes-agent.nousresearch.com/docs/user-guide/which-file-does-what) it finds, so use `AGENTS.md` (or rename it to `.hermes.md`); a custom name such as `JARBAS.md` isn't loaded on its own. Put the skill in `~/.hermes/skills/model-routing/SKILL.md`. Use Hermes' command approval for the hard limits above.
 
 ## Credits
 
@@ -63,7 +85,7 @@ Copy them to `.claude/agents/` (one project) or `~/.claude/agents/` (all project
 
 ## Em português
 
-Arquivo de instruções padrão para agentes de IA (Claude Code, ChatGPT/Codex). Copie o `CLAUDE.md` (ou `AGENTS.md`) para a raiz do projeto, ajuste as linhas marcadas `[ADAPT]` (idioma, plataforma de deploy, nomes de modelo) e pronto. Para o ChatGPT, veja `chatgpt/custom-instructions.md`.
+Arquivo de instruções padrão para agentes de IA (Claude Code, Hermes Agent, ChatGPT/Codex). Copie o `CLAUDE.md` (ou `AGENTS.md`) para a raiz do projeto, instale a skill `skills/model-routing` na pasta de skills do agente e ajuste idioma, plataforma de deploy e nomes de modelo. Para bloqueios de verdade no Claude Code, use `claude-code/settings.json`. Para o ChatGPT, veja `chatgpt/custom-instructions.md`.
 
 ## License
 
