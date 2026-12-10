@@ -18,7 +18,7 @@ Windows PowerShell:
 
 Both **append**, so an existing `CLAUDE.md` keeps its content; review the result and remove anything that conflicts. For all projects, run it inside `~/.claude/` instead. For Codex, swap `CLAUDE.md` for `AGENTS.md` in both places.
 
-Then install the routing skill, which `CLAUDE.md` §8 points to:
+Then install the routing skill, which `CLAUDE.md` §7 points to:
 
 ```bash
 mkdir -p ~/.claude/skills/model-routing
@@ -41,16 +41,19 @@ See [`EXAMPLES.md`](EXAMPLES.md) for before/after cases.
 | [`claude-code/agents/`](claude-code/agents/) | Claude Code subagents pinned to Haiku: `explore.md` and `log-reader.md`. |
 | [`chatgpt/custom-instructions.md`](chatgpt/custom-instructions.md) | ChatGPT: full text for Projects/GPTs, condensed text for Custom Instructions. |
 
-Personal preferences to change: the reply language (§1), the GitHub/Lovable/Vercel/Hostinger setup (§5, §6) and the model names in the skill's tier table. The rest is meant to work as is.
+Personal preferences to change: the reply language (§1), the GitHub/Lovable/Vercel/Hostinger setup (§5) and the model names in the skill's tier table. The rest is meant to work as is.
 
 ## What's in it
 
 - **§0 Priorities**: an explicit order for when rules conflict (safety first, cost last).
-- **§2 Facts and sources**: no claim without a source checked in the session; say "not confirmed" instead of guessing.
-- **§3–4 Think before acting / writing code**: adapted from Andrej Karpathy's observations on LLM coding pitfalls (see Credits), plus: report pre-existing test failures instead of fixing them on the side.
-- **§5–6 Git and deploy**: PR discipline and pacing to stay clear of GitHub's secondary rate limits.
-- **§7 Irreversible actions**: migrations, deletions, DNS, env vars, payments, bulk file deletion and overwriting uncommitted changes wait for an explicit OK.
-- **§8 Subagents**: one line that points to the `model-routing` skill.
+- **§2 Facts and sources**: current or uncertain facts need a source checked in the session; say "não confirmado" instead of guessing.
+- **§3 Ambiguity and autonomy**: when to ask, when to change approach, and how to behave when running unattended.
+- **§4 Code**: match the surrounding code, keep diffs to the request, report pre-existing failures, check before calling a task done.
+- **§5 Git and deploy**: PR discipline and pacing to stay clear of GitHub's secondary rate limits.
+- **§6 Actions that need my OK**: migrations, deletions, overwriting uncommitted changes, force-pushes, DNS, env vars and payments.
+- **§7 Subagents**: when delegating is worth it, and a pointer to the `model-routing` skill.
+
+The rules give the goal and the reason instead of fixed procedures, with no all-caps or "be extra careful" emphasis, following Anthropic's [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (Dec 8, 2026). Its tests found that rituals such as "double-check your work", a reviewer on every step, mandatory delegation and emphasis words raised cost without improving accuracy. To audit your own copy, run `/doctor prompt-audit` in an updated Claude Code.
 
 The file is kept short on purpose: it loads in every session, and Anthropic's guidance is that [longer files consume more context and reduce adherence](https://code.claude.com/docs/en/memory). Procedures that only matter some of the time live in skills, whose body loads only when used.
 
@@ -81,7 +84,7 @@ Hermes loads the first of [`.hermes.md`, `AGENTS.md`, `CLAUDE.md`, `.cursorrules
 
 ## Credits
 
-§3 and §4 (Think before acting, Simplicity first, Surgical changes, Goal-driven execution) are adapted from [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) (MIT), which is derived from Andrej Karpathy's observations on LLM coding pitfalls.
+Earlier versions of §3 and §4 were adapted from [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) (MIT), derived from Andrej Karpathy's observations on LLM coding pitfalls. The current text keeps its ideas of surgical changes and checkable goals.
 
 ## Em português
 

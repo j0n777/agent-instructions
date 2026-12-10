@@ -94,7 +94,7 @@ The subagent has no context from your conversation. Everything it needs has to b
 
 ---
 
-## Irreversible actions (§7)
+## Actions that need my OK (§6)
 
 > **Request:** "Drop the unused `legacy_id` column."
 

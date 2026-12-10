@@ -57,15 +57,13 @@ SCOPE: what to touch / what not to touch
 SOURCES: where to look; cite every factual claim (file:line or URL)
 OUTPUT FORMAT: exact shape of the reply, as short as possible
 DONE WHEN: a check that can be run or read
+LIMITS: real time or token budget, if any, and whether to finish fast or be thorough
 IF BLOCKED: stop and say what is missing; don't guess
 ```
 
-## 5. Review
+## 5. Check the finished work, once
 
-- Check against DONE WHEN and OUTPUT FORMAT.
-- Open the key cited sources; reject uncited claims.
-- Code: run tests, build and lint yourself, and read the diff for scope creep.
-- High-stakes deliverable: final check by a separate T3 reviewer that didn't produce it.
+Check each result when it comes back, against DONE WHEN, not every step on the way; review steps in between add cost without catching more. For code, run the tests and build and read the diff for scope creep. Before an answer uses a subagent's facts, open the key cited sources. For a high-stakes deliverable, the final check is a separate T3 reviewer that didn't produce it. Failures go back as specific corrections (§3), with limited retries.
 
 ## 6. Cost traps
 
