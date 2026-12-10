@@ -3,7 +3,7 @@
 ChatGPT has no `CLAUDE.md`. Two ways to use this:
 
 - **ChatGPT Projects / Custom GPT:** paste the full [`CLAUDE.md`](../CLAUDE.md) into the project's (or GPT's) instructions.
-- **Custom instructions** (Settings → Personalization): these fields have a character limit, so paste the condensed text below. It keeps §0–§4 and §7 and drops subagent routing, which plain ChatGPT chat doesn't use.
+- **Custom instructions** (Settings → Personalization): these fields have a character limit, so paste the condensed text below. It keeps §0–§4 and §6 and drops subagent routing, which plain ChatGPT chat doesn't use.
 
 For Codex (OpenAI's coding agent), use [`AGENTS.md`](../AGENTS.md) in the repo root.
 
