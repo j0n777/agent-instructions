@@ -47,7 +47,7 @@ Personal preferences to change: the reply language (§1), the GitHub/Lovable/Ver
 
 - **§0 Priorities**: an explicit order for when rules conflict (safety first, cost last).
 - **§2 Facts and sources**: current or uncertain facts need a source checked in the session; say "não confirmado" instead of guessing.
-- **§3 Ambiguity and autonomy**: when to ask, when to change approach, and how to behave when running unattended.
+- **§3 Ambiguity and autonomy**: read plain or dictated requests the way a professional in the field would, when to ask, when to change approach, and how to behave when running unattended.
 - **§4 Code**: match the surrounding code, keep diffs to the request, report pre-existing failures, check before calling a task done.
 - **§5 Git and deploy**: PR discipline and pacing to stay clear of GitHub's secondary rate limits.
 - **§6 Actions that need my OK**: migrations, deletions, overwriting uncommitted changes, force-pushes, DNS, env vars and payments.
