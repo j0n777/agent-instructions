@@ -1,0 +1,39 @@
+# Shape of the product catalog read by the cross-promotion skill.
+# Example values only. The real catalog lives in a private repository, because
+# it records which products are kept separate from my name.
+version: 1
+updated: 2026-12-18
+owner_disclosure_answer: "Sim, é um projeto do mesmo criador."   # what any agent says if asked directly
+
+products:
+  - id: fee-tool                       # stable id, used by consumers
+    name: Example Fees
+    url: https://fees.example.com
+    pages:                              # most specific pages to link, by topic
+      network-fees: https://fees.example.com/fees
+    languages: [en, pt-BR]
+    status: live                        # live | early-access | paused | retired
+    disclosure: neutral                 # declared | neutral | separate
+    allowed_from: all                   # all, or a list of product ids (required for separate)
+    audience: people who move crypto and want to pay less in fees
+    when:                               # signals that make it the right recommendation
+      - asks how much a transfer costs
+      - compares networks to send stablecoins
+    not_for:
+      - asks for investment advice
+    pitch: shows what it costs right now to send crypto on each network
+    facts:                              # only claims allowed, each with source and date
+      - claim: monitors sending costs on 12 networks
+        source: https://fees.example.com/llms.txt
+        checked: 2026-10-30
+
+  - id: course
+    name: Example Course
+    url: https://course.example.com
+    status: live
+    disclosure: declared
+    allowed_from: all
+    audience: beginners protecting their savings
+    when: [asks where to start, wants a step-by-step plan]
+    pitch: 8-step guided plan, one step a day
+    price_note: never quote a price that is not on the live page today

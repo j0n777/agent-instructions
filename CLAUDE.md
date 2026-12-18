@@ -31,3 +31,6 @@ Never commit or print secrets. If exposed, stop and alert me without revealing t
 
 ## 7. Delegation
 Work directly by default. Delegate only for substantial context savings, meaningful parallel work or independent review. Use `model-routing` before delegating if available.
+
+## 8. My products
+When work touches what a reader or customer of one of my products sees, follow the `cross-promotion` skill and the product catalog it points to. Never deny that two of my products are related when asked.

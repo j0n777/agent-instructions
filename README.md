@@ -27,6 +27,8 @@ curl -fsSL https://raw.githubusercontent.com/j0n777/agent-instructions/main/skil
 
 Use `.claude/skills/model-routing/` instead for one project only.
 
+The `cross-promotion` skill installs the same way (`skills/cross-promotion/`, with its `references/` folder). It needs a product catalog; the project's `CLAUDE.md` says where that catalog is.
+
 See [`EXAMPLES.md`](EXAMPLES.md) for before/after cases.
 
 ## Files
@@ -36,6 +38,7 @@ See [`EXAMPLES.md`](EXAMPLES.md) for before/after cases.
 | [`CLAUDE.md`](CLAUDE.md) | Claude Code. Put it in your project root or in `~/.claude/CLAUDE.md` for all projects. |
 | [`AGENTS.md`](AGENTS.md) | Codex, Hermes Agent and other agents that read `AGENTS.md`. Same content as `CLAUDE.md`. |
 | [`skills/model-routing/`](skills/model-routing/SKILL.md) | Skill: delegate or not, tier and effort per subtask, brief, review, escalation, cost traps. |
+| [`skills/cross-promotion/`](skills/cross-promotion/SKILL.md) | Skill: when and how my products recommend each other, disclosure modes, catalog shape and Brazilian legal background. |
 | [`claude-code/settings.json`](claude-code/settings.json) | Claude Code permission rules that block force-push and `.env` reads and ask before destructive git/rm commands. |
 | [`EXAMPLES.md`](EXAMPLES.md) | Before/after cases: routing, escalation, briefs, sources, surgical changes, irreversible actions. |
 | [`claude-code/agents/`](claude-code/agents/) | Claude Code subagents pinned to Haiku: `explore.md` and `log-reader.md`. |
@@ -52,6 +55,7 @@ Personal preferences to change: the reply language (§1), the GitHub/Lovable/Ver
 - **§5 Git and deploy**: PR discipline and pacing to stay clear of GitHub's secondary rate limits.
 - **§6 Actions that need my OK**: migrations, deletions, overwriting uncommitted changes, force-pushes, DNS, env vars and payments.
 - **§7 Subagents**: when delegating is worth it, and a pointer to the `model-routing` skill.
+- **§8 My products**: points to the `cross-promotion` skill, which reads a product catalog kept in a private repository.
 
 The rules give the goal and the reason instead of fixed procedures, with no all-caps or "be extra careful" emphasis, following Anthropic's [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (Dec 8, 2026). Its tests found that rituals such as "double-check your work", a reviewer on every step, mandatory delegation and emphasis words raised cost without improving accuracy. To audit your own copy, run `/doctor prompt-audit` in an updated Claude Code.
 
